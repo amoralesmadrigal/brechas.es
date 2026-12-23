@@ -26,7 +26,13 @@ const risk = campo<HTMLSelectElement>('risk')
 const sector = campo<HTMLSelectElement>('sector')
 const reiteradas = campo<HTMLInputElement>('repite')
 
-const entidadesHtml: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }
+const entidadesHtml: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#x27;',
+}
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => entidadesHtml[c])
 const conMarca = (titulo: string) => (titulo.length + 13 <= 65 ? titulo + ' · brechas.es' : titulo)
 const iconoUse = (name: string, size: number) =>
